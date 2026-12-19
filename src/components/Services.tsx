@@ -46,7 +46,7 @@ export function Services() {
                 key={service.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.1 }}
                 transition={{
                   duration: 0.45,
                   delay: (index % 5) * 0.05,
@@ -54,13 +54,13 @@ export function Services() {
                 }}
                 className="glass-panel glass-panel-hover group flex flex-col rounded-2xl p-5"
               >
-                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/15 via-indigo-500/10 to-violet-500/15 text-blue-300 transition-transform duration-300 group-hover:scale-105 group-hover:text-white">
+                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-blue-200/80 bg-gradient-to-br from-blue-50 via-indigo-50 to-violet-50 text-blue-700 transition-all duration-300 group-hover:scale-105 group-hover:bg-blue-600 group-hover:text-white group-hover:from-blue-600 group-hover:to-indigo-600">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="font-display text-[15px] font-semibold leading-snug text-white">
+                <h3 className="font-display text-[15px] font-bold leading-snug text-slate-900">
                   {service.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-[13px]">
+                <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-[13px]">
                   {service.description}
                 </p>
               </motion.div>
@@ -71,4 +71,3 @@ export function Services() {
     </section>
   );
 }
-

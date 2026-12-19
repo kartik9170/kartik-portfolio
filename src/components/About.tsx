@@ -35,9 +35,9 @@ export function About() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-5 text-[15px] leading-relaxed text-zinc-400 sm:text-base"
+              className="space-y-5 text-[15px] leading-relaxed text-slate-600 sm:text-base"
             >
               <p>
                 I'm a Computer Science student and developer who believes technology should
@@ -52,7 +52,7 @@ export function About() {
                 process, from planning and architecture to development, deployment, and
                 ongoing improvements.
               </p>
-              <p className="text-zinc-200 font-medium">
+              <p className="font-semibold text-slate-900">
                 I enjoy working independently, taking responsibility, communicating with
                 clients, and delivering solutions that create real value.
               </p>
@@ -62,11 +62,11 @@ export function About() {
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-8 rounded-2xl border border-white/10 bg-white/[0.025] p-5 backdrop-blur-xl"
+              className="glass-panel mt-8 rounded-2xl p-5"
             >
-              <div className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
+              <div className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
                 Core Focus
               </div>
               <div className="flex flex-wrap gap-2">
@@ -82,7 +82,7 @@ export function About() {
                 ].map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-zinc-200"
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700"
                   >
                     {tag}
                   </span>
@@ -102,7 +102,7 @@ export function About() {
                     key={quality.title}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
+                    viewport={{ once: true, amount: 0.12 }}
                     transition={{
                       duration: 0.5,
                       delay: index * 0.05,
@@ -112,13 +112,13 @@ export function About() {
                       isLastOdd ? 'sm:col-span-2' : ''
                     }`}
                   >
-                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/15 to-violet-500/15 text-blue-300 transition-transform duration-300 group-hover:scale-105 group-hover:text-sky-300">
+                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-blue-200/80 bg-gradient-to-br from-blue-50 to-indigo-50 text-blue-700 transition-transform duration-300 group-hover:scale-105">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <h3 className="font-display text-lg font-semibold text-white">
+                    <h3 className="font-display text-lg font-bold text-slate-900">
                       {quality.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
                       {quality.description}
                     </p>
                   </motion.div>
@@ -131,4 +131,3 @@ export function About() {
     </section>
   );
 }
-

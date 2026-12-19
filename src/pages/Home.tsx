@@ -64,7 +64,7 @@ export function Home() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#05060a] text-zinc-100">
+    <div className="relative min-h-screen bg-[#f8fafc] text-slate-900">
       <BackgroundEffects />
       <Navbar activeSection={activeSection} />
       <main>

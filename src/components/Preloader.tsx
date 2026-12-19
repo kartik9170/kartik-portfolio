@@ -49,21 +49,21 @@ export function Preloader({ onComplete }: PreloaderProps) {
         <motion.div
           key="preloader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, y: -16 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] flex min-h-screen w-full flex-col items-center justify-center bg-[#05060a]"
+          exit={{ opacity: 0, y: -14 }}
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[100] flex min-h-screen w-full flex-col items-center justify-center bg-[#f8fafc]"
           aria-label="Loading portfolio"
         >
           <div className="relative flex flex-col items-center gap-6">
-            {/* Subtle ambient glow */}
-            <div className="pointer-events-none absolute -inset-16 rounded-full bg-blue-500/15 blur-3xl" />
+            {/* Soft blue-indigo halo */}
+            <div className="pointer-events-none absolute -inset-16 rounded-full bg-blue-500/10 blur-3xl" />
 
             {/* Animated monogram mark */}
             <motion.div
-              initial={{ scale: 0.85, opacity: 0 }}
+              initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="relative flex h-20 w-20 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] shadow-2xl shadow-blue-500/10 backdrop-blur-xl"
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="relative flex h-20 w-20 items-center justify-center rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-900/[0.06]"
             >
               <svg
                 className="absolute inset-0 h-full w-full -rotate-90"
@@ -77,19 +77,19 @@ export function Preloader({ onComplete }: PreloaderProps) {
                   height="76"
                   rx="15"
                   stroke="url(#preloaderGrad)"
-                  strokeWidth="1.5"
+                  strokeWidth="2"
                   strokeDasharray="300"
                   strokeDashoffset={300 - (progress / 100) * 300}
                 />
                 <defs>
                   <linearGradient id="preloaderGrad" x1="0" y1="0" x2="80" y2="80">
-                    <stop offset="0%" stopColor="#38bdf8" />
-                    <stop offset="50%" stopColor="#6366f1" />
-                    <stop offset="100%" stopColor="#a855f7" />
+                    <stop offset="0%" stopColor="#2563eb" />
+                    <stop offset="50%" stopColor="#4f46e5" />
+                    <stop offset="100%" stopColor="#7c3aed" />
                   </linearGradient>
                 </defs>
               </svg>
-              <span className="font-display text-2xl font-bold tracking-tight text-white">
+              <span className="font-display text-2xl font-bold tracking-tight text-slate-900">
                 {PERSONAL.monogram}
               </span>
             </motion.div>
@@ -98,19 +98,19 @@ export function Preloader({ onComplete }: PreloaderProps) {
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.12, duration: 0.35 }}
+              transition={{ delay: 0.1, duration: 0.32 }}
               className="flex flex-col items-center gap-3"
             >
-              <div className="font-display text-sm font-medium tracking-[0.22em] text-zinc-300 uppercase">
+              <div className="font-display text-sm font-semibold uppercase tracking-[0.22em] text-slate-700">
                 {PERSONAL.name}
               </div>
-              <div className="h-[2px] w-44 overflow-hidden rounded-full bg-white/10">
+              <div className="h-[3px] w-44 overflow-hidden rounded-full bg-slate-200">
                 <motion.div
-                  className="h-full rounded-full bg-gradient-to-r from-sky-400 via-blue-500 to-violet-500"
+                  className="h-full rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600"
                   style={{ width: `${progress}%` }}
                 />
               </div>
-              <span className="font-mono text-[11px] tabular-nums text-zinc-500">
+              <span className="font-mono text-[11px] font-medium tabular-nums text-slate-500">
                 {progress}%
               </span>
             </motion.div>
@@ -120,4 +120,3 @@ export function Preloader({ onComplete }: PreloaderProps) {
     </AnimatePresence>
   );
 }
-

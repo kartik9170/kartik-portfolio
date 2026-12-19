@@ -20,11 +20,11 @@ const iconMap: Record<SkillCategory['icon'], typeof Layout> = {
 };
 
 const accentMap: Record<SkillCategory['icon'], string> = {
-  layout: 'from-sky-500/20 to-blue-500/10 text-sky-300 border-sky-400/20',
-  server: 'from-indigo-500/20 to-violet-500/10 text-indigo-300 border-indigo-400/20',
-  database: 'from-emerald-500/20 to-teal-500/10 text-emerald-300 border-emerald-400/20',
-  code: 'from-amber-500/20 to-orange-500/10 text-amber-300 border-amber-400/20',
-  wrench: 'from-violet-500/20 to-fuchsia-500/10 text-violet-300 border-violet-400/20',
+  layout: 'from-sky-50 to-blue-50 text-blue-700 border-blue-200/80',
+  server: 'from-indigo-50 to-violet-50 text-indigo-700 border-indigo-200/80',
+  database: 'from-emerald-50 to-teal-50 text-emerald-700 border-emerald-200/80',
+  code: 'from-amber-50 to-orange-50 text-amber-700 border-amber-200/80',
+  wrench: 'from-violet-50 to-fuchsia-50 text-violet-700 border-violet-200/80',
 };
 
 export function Skills() {
@@ -49,17 +49,17 @@ export function Skills() {
           <button
             type="button"
             onClick={() => setActiveTab('all')}
-            className={`relative rounded-xl px-4 py-2 text-xs font-medium transition-colors sm:text-sm ${
+            className={`relative rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
               activeTab === 'all'
-                ? 'text-white'
-                : 'border border-white/[0.08] bg-white/[0.02] text-zinc-400 hover:border-white/15 hover:text-zinc-200'
+                ? 'text-blue-700'
+                : 'border border-slate-200 bg-white text-slate-600 shadow-sm hover:border-slate-300 hover:text-slate-900'
             }`}
           >
             {activeTab === 'all' && (
               <motion.span
                 layoutId="skill-filter-pill"
                 transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                className="absolute inset-0 -z-10 rounded-xl border border-blue-400/30 bg-blue-500/15"
+                className="absolute inset-0 -z-10 rounded-xl border border-blue-200 bg-blue-50 shadow-sm"
               />
             )}
             All Stack
@@ -72,17 +72,17 @@ export function Skills() {
                 key={category.id}
                 type="button"
                 onClick={() => setActiveTab(category.id)}
-                className={`relative rounded-xl px-4 py-2 text-xs font-medium transition-colors sm:text-sm ${
+                className={`relative rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                   isActive
-                    ? 'text-white'
-                    : 'border border-white/[0.08] bg-white/[0.02] text-zinc-400 hover:border-white/15 hover:text-zinc-200'
+                    ? 'text-blue-700'
+                    : 'border border-slate-200 bg-white text-slate-600 shadow-sm hover:border-slate-300 hover:text-slate-900'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="skill-filter-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 -z-10 rounded-xl border border-blue-400/30 bg-blue-500/15"
+                    className="absolute inset-0 -z-10 rounded-xl border border-blue-200 bg-blue-50 shadow-sm"
                   />
                 )}
                 {category.title}
@@ -95,7 +95,7 @@ export function Skills() {
         <motion.div
           layout
           className={`grid gap-5 ${
-            activeTab === 'all' ? 'md:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1 max-w-4xl'
+            activeTab === 'all' ? 'md:grid-cols-2 lg:grid-cols-3' : 'max-w-4xl grid-cols-1'
           }`}
         >
           <AnimatePresence mode="popLayout">
@@ -123,10 +123,10 @@ export function Skills() {
                       <Icon className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="font-display text-lg font-bold text-white">
+                      <h3 className="font-display text-lg font-bold text-slate-900">
                         {category.title}
                       </h3>
-                      <p className="text-xs text-zinc-400">{category.subtitle}</p>
+                      <p className="text-xs text-slate-500">{category.subtitle}</p>
                     </div>
                   </div>
 
@@ -138,14 +138,14 @@ export function Skills() {
                     {category.skills.map((skill) => (
                       <div
                         key={skill.name}
-                        className="group/item flex items-start gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 transition-colors hover:border-white/15 hover:bg-white/[0.05]"
+                        className="group/item flex items-start gap-3 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 transition-colors hover:border-blue-200 hover:bg-blue-50/40"
                       >
-                        <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-400/75 transition-colors group-hover/item:text-sky-300" />
+                        <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-600 transition-colors group-hover/item:text-indigo-600" />
                         <div className="min-w-0">
-                          <div className="text-sm font-medium text-zinc-100">
+                          <div className="text-sm font-semibold text-slate-900">
                             {skill.name}
                           </div>
-                          <div className="mt-0.5 text-xs text-zinc-400">
+                          <div className="mt-0.5 text-xs text-slate-600">
                             {skill.detail}
                           </div>
                         </div>
@@ -161,4 +161,3 @@ export function Skills() {
     </section>
   );
 }
-

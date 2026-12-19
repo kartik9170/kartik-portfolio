@@ -9,15 +9,15 @@ export default {
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        canvas: '#05060a',
-        surface: '#0b0d14',
-        'surface-elevated': '#111420',
-        line: 'rgba(255, 255, 255, 0.08)',
-        'line-strong': 'rgba(255, 255, 255, 0.14)',
+        canvas: '#f8fafc',
+        surface: '#ffffff',
+        'surface-muted': '#f1f5f9',
+        line: 'rgba(15, 23, 42, 0.08)',
+        'line-strong': 'rgba(15, 23, 42, 0.14)',
         accent: {
-          DEFAULT: '#3b82f6',
-          cyan: '#22d3ee',
-          violet: '#8b5cf6',
+          DEFAULT: '#2563eb',
+          cyan: '#0284c7',
+          violet: '#7c3aed',
         },
       },
       animation: {
@@ -32,12 +32,7 @@ export default {
           '50%': { transform: 'translateY(-10px)' },
         },
       },
-      backgroundImage: {
-        'grid-pattern':
-          'linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)',
-      },
     },
   },
   plugins: [],
 };
-

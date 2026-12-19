@@ -25,14 +25,14 @@ export function Communication() {
   return (
     <section id="communication" className="relative py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#0b1020] via-[#090c16] to-[#0d0a1a] p-6 sm:p-10 lg:p-12">
-          {/* Decorative glow */}
+        <div className="relative overflow-hidden rounded-[2rem] border border-blue-100 bg-gradient-to-br from-blue-50/90 via-white to-indigo-50/80 p-6 shadow-xl shadow-slate-900/[0.04] sm:p-10 lg:p-12">
+          {/* Decorative soft ambient washes */}
           <div
-            className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-500/15 blur-3xl"
+            className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-400/15 blur-3xl"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-violet-500/15 blur-3xl"
+            className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-violet-400/15 blur-3xl"
             aria-hidden="true"
           />
 
@@ -45,9 +45,9 @@ export function Communication() {
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.5, delay: 0.08 }}
-                className="text-[15px] leading-relaxed text-zinc-300 sm:text-base"
+                className="text-[15px] leading-relaxed text-slate-700 sm:text-base"
               >
                 I believe successful projects require more than technical knowledge. I can
                 communicate with clients, understand their expectations, discuss
@@ -66,20 +66,20 @@ export function Communication() {
                       key={pillar.title}
                       initial={{ opacity: 0, y: 16 }}
                       whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.2 }}
+                      viewport={{ once: true, amount: 0.12 }}
                       transition={{ duration: 0.45, delay: index * 0.05 }}
-                      className={`flex items-start gap-3.5 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4 backdrop-blur-md transition-colors hover:border-white/18 hover:bg-white/[0.06] ${
+                      className={`flex items-start gap-3.5 rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm backdrop-blur-md transition-all hover:border-blue-200 hover:shadow-md ${
                         isLast ? 'sm:col-span-2' : ''
                       }`}
                     >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/20 bg-sky-500/10 text-sky-300">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-700">
                         <Icon className="h-4 w-4" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-semibold text-white">
+                        <h3 className="text-sm font-bold text-slate-900">
                           {pillar.title}
                         </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                        <p className="mt-1 text-xs leading-relaxed text-slate-600">
                           {pillar.description}
                         </p>
                       </div>
@@ -94,4 +94,3 @@ export function Communication() {
     </section>
   );
 }
-

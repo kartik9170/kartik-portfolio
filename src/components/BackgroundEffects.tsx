@@ -23,31 +23,30 @@ export function BackgroundEffects() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-      {/* Subtle architectural grid */}
-      <div className="absolute inset-0 bg-grid-subtle mask-radial-fade opacity-70" />
+    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#f8fafc]" aria-hidden="true">
+      {/* Subtle architectural slate grid */}
+      <div className="absolute inset-0 bg-grid-subtle mask-radial-fade opacity-90" />
 
-      {/* Top electric blue aura */}
-      <div className="animate-pulse-slow absolute -top-48 left-1/2 h-[540px] w-[960px] -translate-x-1/2 rounded-full bg-gradient-to-b from-blue-600/20 via-indigo-600/10 to-transparent blur-[120px]" />
+      {/* Top soft cobalt aura */}
+      <div className="animate-pulse-slow absolute -top-52 left-1/2 h-[540px] w-[1040px] -translate-x-1/2 rounded-full bg-gradient-to-b from-blue-500/[0.12] via-indigo-400/[0.08] to-transparent blur-[110px]" />
 
-      {/* Secondary violet glow */}
-      <div className="absolute top-[38%] -right-40 h-[420px] w-[420px] rounded-full bg-violet-600/10 blur-[120px]" />
+      {/* Secondary soft violet wash */}
+      <div className="absolute top-[36%] -right-44 h-[440px] w-[440px] rounded-full bg-violet-400/[0.10] blur-[120px]" />
 
-      {/* Subtle cyan ambient accent */}
-      <div className="absolute top-[68%] -left-40 h-[380px] w-[380px] rounded-full bg-cyan-500/8 blur-[120px]" />
+      {/* Soft sky accent on left */}
+      <div className="absolute top-[66%] -left-44 h-[420px] w-[420px] rounded-full bg-sky-400/[0.10] blur-[120px]" />
 
-      {/* Interactive desktop cursor spotlight */}
+      {/* Subtle desktop cursor glow */}
       <div
-        className="hidden md:block fixed h-[480px] w-[480px] rounded-full transition-opacity duration-500"
+        className="fixed hidden h-[460px] w-[460px] rounded-full transition-opacity duration-500 md:block"
         style={{
-          left: cursor.x - 240,
-          top: cursor.y - 240,
+          left: cursor.x - 230,
+          top: cursor.y - 230,
           opacity: cursor.active ? 1 : 0,
           background:
-            'radial-gradient(circle, rgba(59,130,246,0.08) 0%, rgba(139,92,246,0.03) 38%, transparent 70%)',
+            'radial-gradient(circle, rgba(37,99,235,0.06) 0%, rgba(124,58,237,0.025) 40%, transparent 70%)',
         }}
       />
     </div>
   );
 }
-

@@ -31,7 +31,7 @@ export function Process() {
         <div className="relative">
           {/* Connecting line on desktop */}
           <div
-            className="pointer-events-none absolute top-11 left-[10%] right-[10%] hidden h-px bg-gradient-to-r from-transparent via-blue-500/40 to-transparent lg:block"
+            className="pointer-events-none absolute top-11 left-[10%] right-[10%] hidden h-px bg-gradient-to-r from-transparent via-blue-400/50 to-transparent lg:block"
             aria-hidden="true"
           />
 
@@ -43,7 +43,7 @@ export function Process() {
                   key={step.number}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.12 }}
                   transition={{
                     duration: 0.5,
                     delay: index * 0.08,
@@ -51,17 +51,17 @@ export function Process() {
                   }}
                   className="glass-panel glass-panel-hover group relative flex flex-col items-start rounded-3xl p-6 lg:items-center lg:text-center"
                 >
-                  <div className="relative mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-400/25 bg-[#0a0e1a] text-blue-300 shadow-lg shadow-blue-500/10 transition-transform duration-300 group-hover:scale-110">
+                  <div className="relative mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-200 bg-white text-blue-700 shadow-md shadow-blue-900/[0.06] transition-transform duration-300 group-hover:scale-110">
                     <Icon className="h-5 w-5" />
-                    <span className="absolute -top-2 -right-2 rounded-md border border-white/15 bg-[#11172a] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-zinc-200">
+                    <span className="absolute -top-2 -right-2 rounded-md bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white shadow-sm">
                       {step.number}
                     </span>
                   </div>
 
-                  <h3 className="font-display text-lg font-bold text-white">
+                  <h3 className="font-display text-lg font-bold text-slate-900">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     {step.description}
                   </p>
                 </motion.div>
@@ -73,4 +73,3 @@ export function Process() {
     </section>
   );
 }
-

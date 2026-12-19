@@ -37,25 +37,25 @@ const stackLayers = [
     icon: Globe,
     label: 'Frontend Layer',
     tech: 'React.js · Next.js · Responsive UI',
-    accent: 'text-sky-400 bg-sky-500/10 border-sky-500/20',
+    accent: 'text-blue-700 bg-blue-50 border-blue-200/80',
   },
   {
     icon: Server,
     label: 'Backend & APIs',
     tech: 'Node.js · Express · REST APIs',
-    accent: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
+    accent: 'text-indigo-700 bg-indigo-50 border-indigo-200/80',
   },
   {
     icon: Database,
     label: 'Database Layer',
     tech: 'MongoDB · MySQL · Schema Design',
-    accent: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+    accent: 'text-emerald-700 bg-emerald-50 border-emerald-200/80',
   },
   {
     icon: ShieldCheck,
     label: 'Auth & Deployment',
     tech: 'Access Control · VPS · CI/CD',
-    accent: 'text-violet-400 bg-violet-500/10 border-violet-500/20',
+    accent: 'text-violet-700 bg-violet-50 border-violet-200/80',
   },
 ];
 
@@ -76,10 +76,10 @@ export function Hero() {
           >
             {/* Availability badge */}
             <motion.div variants={item} className="mb-6 flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium text-emerald-300 backdrop-blur-md">
+              <span className="inline-flex items-center gap-2.5 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-xs font-semibold text-emerald-700 shadow-sm">
                 <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                 </span>
                 {PERSONAL.availability}
               </span>
@@ -88,7 +88,7 @@ export function Hero() {
             {/* Identity eyebrow */}
             <motion.p
               variants={item}
-              className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-blue-300/90 sm:text-[13px]"
+              className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-blue-700 sm:text-[13px]"
             >
               {PERSONAL.identity}
             </motion.p>
@@ -104,7 +104,7 @@ export function Hero() {
             {/* Subheading */}
             <motion.p
               variants={item}
-              className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg"
+              className="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg"
             >
               {PERSONAL.heroSubheading}
             </motion.p>
@@ -116,23 +116,23 @@ export function Hero() {
             >
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-zinc-950 shadow-lg shadow-white/10 transition-all duration-200 hover:-translate-y-0.5 hover:bg-zinc-100"
+                className="group inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/15 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-blue-700/20"
               >
                 Explore My Work
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.08]"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-400 hover:bg-slate-50"
               >
                 Let's Talk
               </a>
               <a
                 href={PERSONAL.resumePdf}
                 download="Kartik_Ghuge_Resume.pdf"
-                className="inline-flex items-center gap-2 rounded-xl border border-transparent px-4 py-3.5 text-sm font-medium text-zinc-300 transition-colors hover:border-white/10 hover:bg-white/[0.04] hover:text-white"
+                className="inline-flex items-center gap-2 rounded-xl border border-transparent px-4 py-3.5 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-200 hover:bg-white hover:text-slate-900"
               >
-                <Download className="h-4 w-4 text-blue-400" />
+                <Download className="h-4 w-4 text-blue-600" />
                 Download Resume
               </a>
             </motion.div>
@@ -140,14 +140,14 @@ export function Hero() {
             {/* Socials & Location */}
             <motion.div
               variants={item}
-              className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-white/[0.08] pt-6"
+              className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-slate-200 pt-6"
             >
               <div className="flex items-center gap-2.5">
                 <a
                   href={PERSONAL.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-zinc-300 transition-all hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm transition-all hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
                   aria-label="GitHub profile"
                   title="GitHub"
                 >
@@ -155,7 +155,7 @@ export function Hero() {
                 </a>
                 <a
                   href={PERSONAL.emailHref}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-zinc-300 transition-all hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm transition-all hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
                   aria-label="Send email to Kartik Ghuge"
                   title="Email"
                 >
@@ -165,7 +165,7 @@ export function Hero() {
                   href={PERSONAL.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-zinc-300 transition-all hover:border-emerald-400/40 hover:bg-emerald-500/10 hover:text-emerald-300"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm transition-all hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
                   aria-label="Chat on WhatsApp"
                   title="WhatsApp"
                 >
@@ -173,84 +173,84 @@ export function Hero() {
                 </a>
               </div>
 
-              <div className="h-5 w-px bg-white/10 hidden sm:block" />
+              <div className="hidden h-5 w-px bg-slate-200 sm:block" />
 
-              <div className="inline-flex items-center gap-2 text-xs text-zinc-400 sm:text-sm">
-                <MapPin className="h-4 w-4 text-blue-400" />
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 sm:text-sm">
+                <MapPin className="h-4 w-4 text-blue-600" />
                 <span>{PERSONAL.location}</span>
               </div>
             </motion.div>
           </motion.div>
 
-          {/* Right column: Developer-themed interactive architecture visual */}
+          {/* Right column: Developer-themed light architecture showcase */}
           <motion.div
             initial={{ opacity: 1, scale: 0.98, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="relative lg:col-span-5"
           >
-            {/* Outer ambient halo */}
-            <div className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-blue-500/20 via-indigo-500/10 to-violet-500/20 blur-3xl" />
+            {/* Soft colored backdrop glow */}
+            <div className="pointer-events-none absolute -inset-6 rounded-[2.25rem] bg-gradient-to-tr from-blue-500/15 via-indigo-400/10 to-violet-500/15 blur-3xl" />
 
-            {/* Floating tech chips */}
-            <div className="animate-float pointer-events-none absolute -top-5 -left-3 z-20 hidden items-center gap-2 rounded-xl border border-white/15 bg-[#0c101b]/90 px-3 py-2 text-xs font-medium text-sky-300 shadow-xl backdrop-blur-xl sm:flex">
+            {/* Floating light glass chips */}
+            <div className="animate-float pointer-events-none absolute -top-5 -left-3 z-20 hidden items-center gap-2 rounded-xl border border-slate-200/90 bg-white/95 px-3 py-2 text-xs font-semibold text-blue-700 shadow-lg shadow-slate-900/[0.08] backdrop-blur-xl sm:flex">
               <Code2 className="h-3.5 w-3.5" />
               React.js
             </div>
-            <div className="animate-float-delayed pointer-events-none absolute -right-4 top-[132px] z-20 hidden items-center gap-2 rounded-xl border border-white/15 bg-[#0c101b]/95 px-3 py-2 text-xs font-medium text-emerald-300 shadow-xl backdrop-blur-xl sm:flex">
+            <div className="animate-float-delayed pointer-events-none absolute -right-4 top-[132px] z-20 hidden items-center gap-2 rounded-xl border border-slate-200/90 bg-white/95 px-3 py-2 text-xs font-semibold text-emerald-700 shadow-lg shadow-slate-900/[0.08] backdrop-blur-xl sm:flex">
               <Server className="h-3.5 w-3.5" />
               Node.js
             </div>
-            <div className="animate-float-slow pointer-events-none absolute -bottom-4 left-8 z-20 hidden items-center gap-2 rounded-xl border border-white/15 bg-[#0c101b]/90 px-3 py-2 text-xs font-medium text-violet-300 shadow-xl backdrop-blur-xl sm:flex">
+            <div className="animate-float-slow pointer-events-none absolute -bottom-4 left-8 z-20 hidden items-center gap-2 rounded-xl border border-slate-200/90 bg-white/95 px-3 py-2 text-xs font-semibold text-violet-700 shadow-lg shadow-slate-900/[0.08] backdrop-blur-xl sm:flex">
               <Terminal className="h-3.5 w-3.5" />
               Python · CI/CD
             </div>
 
-            {/* Main glass console panel */}
-            <div className="relative overflow-hidden rounded-3xl border border-white/12 bg-[#0a0d16]/85 p-5 shadow-2xl shadow-black/60 backdrop-blur-2xl sm:p-6">
+            {/* Main crisp white console card */}
+            <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/92 p-5 shadow-2xl shadow-slate-900/[0.09] backdrop-blur-2xl sm:p-6">
               {/* Top chrome */}
-              <div className="mb-5 flex items-center justify-between border-b border-white/[0.08] pb-4">
+              <div className="mb-5 flex items-center justify-between border-b border-slate-100 pb-4">
                 <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-                  <span className="ml-2 font-mono text-[11px] text-zinc-500">
+                  <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                  <span className="ml-2 font-mono text-[11px] font-medium text-slate-500">
                     product-lifecycle.ts
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/20 bg-blue-500/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-blue-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-blue-700">
+                  <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
                   END-TO-END
                 </span>
               </div>
 
-              {/* Code snippet preview */}
-              <div className="mb-5 rounded-2xl border border-white/[0.06] bg-black/40 p-4 font-mono text-[12px] leading-relaxed">
+              {/* Intentional high-contrast code snippet card */}
+              <div className="mb-5 rounded-2xl border border-slate-800 bg-slate-900 p-4 font-mono text-[12px] leading-relaxed shadow-inner">
                 <div>
                   <span className="text-violet-400">const</span>{' '}
                   <span className="text-sky-300">developer</span>{' '}
-                  <span className="text-zinc-500">=</span>{' '}
-                  <span className="text-zinc-400">{'{'}</span>
+                  <span className="text-slate-400">=</span>{' '}
+                  <span className="text-slate-300">{'{'}</span>
                 </div>
                 <div className="pl-4">
-                  <span className="text-zinc-400">name:</span>{' '}
+                  <span className="text-slate-400">name:</span>{' '}
                   <span className="text-emerald-300">'Kartik Ghuge'</span>
-                  <span className="text-zinc-500">,</span>
+                  <span className="text-slate-500">,</span>
                 </div>
                 <div className="pl-4">
-                  <span className="text-zinc-400">focus:</span>{' '}
+                  <span className="text-slate-400">focus:</span>{' '}
                   <span className="text-emerald-300">'Real Business Products'</span>
-                  <span className="text-zinc-500">,</span>
+                  <span className="text-slate-500">,</span>
                 </div>
                 <div className="pl-4">
-                  <span className="text-zinc-400">workflow:</span>{' '}
+                  <span className="text-slate-400">workflow:</span>{' '}
                   <span className="text-amber-300">
                     ['Scope', 'Build', 'Deploy', 'Improve']
                   </span>
                 </div>
                 <div>
-                  <span className="text-zinc-400">{'}'}</span>
-                  <span className="text-zinc-500">;</span>
+                  <span className="text-slate-300">{'}'}</span>
+                  <span className="text-slate-500">;</span>
                 </div>
               </div>
 
@@ -261,7 +261,7 @@ export function Hero() {
                   return (
                     <div
                       key={layer.label}
-                      className="group flex items-center gap-3.5 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-3 transition-all duration-200 hover:border-white/15 hover:bg-white/[0.05]"
+                      className="group flex items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3 transition-all duration-200 hover:border-blue-200 hover:bg-white hover:shadow-sm"
                     >
                       <div
                         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${layer.accent}`}
@@ -269,10 +269,10 @@ export function Hero() {
                         <Icon className="h-4 w-4" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="text-sm font-medium text-zinc-100">
+                        <div className="text-sm font-semibold text-slate-900">
                           {layer.label}
                         </div>
-                        <div className="truncate font-mono text-[11px] text-zinc-400">
+                        <div className="truncate font-mono text-[11px] text-slate-500">
                           {layer.tech}
                         </div>
                       </div>

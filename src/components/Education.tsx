@@ -21,7 +21,7 @@ export function Education() {
                 key={edu.degree}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{
                   duration: 0.5,
                   delay: index * 0.08,
@@ -29,23 +29,23 @@ export function Education() {
                 }}
                 className="glass-panel glass-panel-hover flex items-start gap-5 rounded-3xl p-6 sm:p-7"
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-indigo-400/25 bg-indigo-500/10 text-indigo-300">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-indigo-200 bg-indigo-50 text-indigo-700">
                   <Icon className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="mb-2 flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                    <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-600">
                       {edu.type}
                     </span>
-                    <span className="rounded-full border border-emerald-400/20 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                    <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
                       {edu.status}
                     </span>
                   </div>
-                  <h3 className="font-display text-lg font-bold text-white sm:text-xl">
+                  <h3 className="font-display text-lg font-bold text-slate-900 sm:text-xl">
                     {edu.degree}
                   </h3>
-                  <p className="mt-1.5 inline-flex items-center gap-1.5 text-sm text-zinc-400">
-                    <Building2 className="h-3.5 w-3.5 text-zinc-500" />
+                  <p className="mt-1.5 inline-flex items-center gap-1.5 text-sm text-slate-600">
+                    <Building2 className="h-3.5 w-3.5 text-slate-400" />
                     {edu.institution}
                   </p>
                 </div>
@@ -57,4 +57,3 @@ export function Education() {
     </section>
   );
 }
-
