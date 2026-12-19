@@ -1,0 +1,123 @@
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { PERSONAL } from '../data/portfolioData';
+
+interface PreloaderProps {
+  onComplete: () => void;
+}
+
+export function Preloader({ onComplete }: PreloaderProps) {
+  const [visible, setVisible] = useState(true);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      setProgress(100);
+      setVisible(false);
+      onComplete();
+      return;
+    }
+
+    let current = 0;
+    const stepMs = 24;
+    const increment = 4;
+
+    const timer = window.setInterval(() => {
+      current = Math.min(100, current + increment);
+      setProgress(current);
+      if (current >= 100) {
+        window.clearInterval(timer);
+        window.setTimeout(() => {
+          setVisible(false);
+          onComplete();
+        }, 160);
+      }
+    }, stepMs);
+
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, [onComplete]);
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.div
+          key="preloader"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0, y: -16 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[100] flex min-h-screen w-full flex-col items-center justify-center bg-[#05060a]"
+          aria-label="Loading portfolio"
+        >
+          <div className="relative flex flex-col items-center gap-6">
+            {/* Subtle ambient glow */}
+            <div className="pointer-events-none absolute -inset-16 rounded-full bg-blue-500/15 blur-3xl" />
+
+            {/* Animated monogram mark */}
+            <motion.div
+              initial={{ scale: 0.85, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="relative flex h-20 w-20 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] shadow-2xl shadow-blue-500/10 backdrop-blur-xl"
+            >
+              <svg
+                className="absolute inset-0 h-full w-full -rotate-90"
+                viewBox="0 0 80 80"
+                fill="none"
+              >
+                <rect
+                  x="2"
+                  y="2"
+                  width="76"
+                  height="76"
+                  rx="15"
+                  stroke="url(#preloaderGrad)"
+                  strokeWidth="1.5"
+                  strokeDasharray="300"
+                  strokeDashoffset={300 - (progress / 100) * 300}
+                />
+                <defs>
+                  <linearGradient id="preloaderGrad" x1="0" y1="0" x2="80" y2="80">
+                    <stop offset="0%" stopColor="#38bdf8" />
+                    <stop offset="50%" stopColor="#6366f1" />
+                    <stop offset="100%" stopColor="#a855f7" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span className="font-display text-2xl font-bold tracking-tight text-white">
+                {PERSONAL.monogram}
+              </span>
+            </motion.div>
+
+            {/* Name & progress */}
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.12, duration: 0.35 }}
+              className="flex flex-col items-center gap-3"
+            >
+              <div className="font-display text-sm font-medium tracking-[0.22em] text-zinc-300 uppercase">
+                {PERSONAL.name}
+              </div>
+              <div className="h-[2px] w-44 overflow-hidden rounded-full bg-white/10">
+                <motion.div
+                  className="h-full rounded-full bg-gradient-to-r from-sky-400 via-blue-500 to-violet-500"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+              <span className="font-mono text-[11px] tabular-nums text-zinc-500">
+                {progress}%
+              </span>
+            </motion.div>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+

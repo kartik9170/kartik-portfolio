@@ -1,0 +1,97 @@
+import { motion } from 'framer-motion';
+import {
+  MessageSquare,
+  Users,
+  ClipboardList,
+  Briefcase,
+  Lightbulb,
+  Cpu,
+  GitMerge,
+} from 'lucide-react';
+import { SectionHeader } from './SectionHeader';
+import { COMMUNICATION_PILLARS } from '../data/portfolioData';
+
+const pillarIcons = [
+  MessageSquare,
+  Users,
+  ClipboardList,
+  Briefcase,
+  Lightbulb,
+  Cpu,
+  GitMerge,
+];
+
+export function Communication() {
+  return (
+    <section id="communication" className="relative py-24 sm:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#0b1020] via-[#090c16] to-[#0d0a1a] p-6 sm:p-10 lg:p-12">
+          {/* Decorative glow */}
+          <div
+            className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-500/15 blur-3xl"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-violet-500/15 blur-3xl"
+            aria-hidden="true"
+          />
+
+          <div className="relative z-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-5">
+              <SectionHeader
+                eyebrow="Communication & Client Handling"
+                title="Good Technology Starts With Good Communication."
+              />
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.5, delay: 0.08 }}
+                className="text-[15px] leading-relaxed text-zinc-300 sm:text-base"
+              >
+                I believe successful projects require more than technical knowledge. I can
+                communicate with clients, understand their expectations, discuss
+                requirements, suggest technical approaches, and coordinate project
+                development.
+              </motion.p>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="grid gap-3.5 sm:grid-cols-2">
+                {COMMUNICATION_PILLARS.map((pillar, index) => {
+                  const Icon = pillarIcons[index] ?? MessageSquare;
+                  const isLast = index === COMMUNICATION_PILLARS.length - 1;
+                  return (
+                    <motion.div
+                      key={pillar.title}
+                      initial={{ opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.45, delay: index * 0.05 }}
+                      className={`flex items-start gap-3.5 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4 backdrop-blur-md transition-colors hover:border-white/18 hover:bg-white/[0.06] ${
+                        isLast ? 'sm:col-span-2' : ''
+                      }`}
+                    >
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/20 bg-sky-500/10 text-sky-300">
+                        <Icon className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-semibold text-white">
+                          {pillar.title}
+                        </h3>
+                        <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                          {pillar.description}
+                        </p>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
